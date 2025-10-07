@@ -1,0 +1,33 @@
+- name: Install nginx
+  become: true
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Configure proxy on port 3000
+  become: true
+  copy:
+    dest: /etc/nginx/sites-available/proxy.conf
+    content: |
+      server {
+          listen 3000;
+          location / {
+              proxy_pass http://{{ hostvars[groups['web'][0]].ansible_host }};
+          }
+      }
+  notify: Restart nginx
+
+- name: Enable proxy config
+  become: true
+  file:
+    src: /etc/nginx/sites-available/proxy.conf
+    dest: /etc/nginx/sites-enabled/proxy.conf
+    state: link
+
+- name: Ensure nginx is running
+  become: true
+  service:
+    name: nginx
+    state: started
+    enabled: yes

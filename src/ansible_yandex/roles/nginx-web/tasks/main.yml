@@ -1,0 +1,19 @@
+- name: Install nginx
+  become: true
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Create index page with hostname
+  become: true
+  copy:
+    dest: /var/www/html/index.html
+    content: "Hello from {{ inventory_hostname }}!\n"
+
+- name: Ensure nginx is running
+  become: true
+  service:
+    name: nginx
+    state: started
+    enabled: yes

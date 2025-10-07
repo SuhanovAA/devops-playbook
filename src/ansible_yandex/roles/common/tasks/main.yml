@@ -1,0 +1,17 @@
+- name: Set hostname to inventory name
+  become: true
+  hostname:
+    name: "{{ inventory_hostname }}"
+
+- name: Install basic packages
+  become: true
+  apt:
+    name:
+      - net-tools
+      - dnsutils
+      - wget
+      - curl
+      - mc
+      - rsync
+    state: present
+    update_cache: yes

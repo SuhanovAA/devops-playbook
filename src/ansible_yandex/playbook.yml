@@ -1,0 +1,11 @@
+- hosts: all
+  roles:
+    - common
+
+- hosts: web
+  roles:
+    - nginx-web
+
+- hosts: proxy
+  roles:
+    - nginx-proxy
